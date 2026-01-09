@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio – Prototipo WCAG 2.2</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO SUPERIOR -->
+    <header class="header">
+        <h2 class="header-title">Prototipo Front-End – WCAG 2.2</h2>
+
+        <!-- BOTÓN HAMBURGUESA SOLO MÓVIL -->
+        <button id="menu-toggle" aria-label="Abrir menú" class="menu-toggle">
+            <div></div>
+            <div></div>
+            <div></div>
+        </button>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="nav" aria-label="Navegación principal" id="mobile-menu">
+            <a class="nav-link" href="index.html">Bienvenida</a>
+            <a class="nav-link" href="login.html">Inicio de sesión</a>
+            <a class="nav-link" href="dashboard.html">Recordatorios</a>
+            <a class="nav-link" href="mis-cursos.html">Mis cursos</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+        <h1 class="main-title">Bienvenido a Mi Aplicación</h1>
+
+        <figure class="figure-logo">
+            <img id="logo" src="assets/img/logo.png" alt="Logo de la aplicación StudyTasks" class="logo-effect">
+            <figcaption class="figcaption">Logo oficial de la aplicación</figcaption>
+        </figure>
+
+        <p class="main-description">
+            <strong>Bienvenido/a a la aplicación.</strong><br>
+            Esta es una aplicación prototipo desarrollada siguiendo las pautas de accesibilidad
+            WCAG 2.2, orientada a la gestión de tareas y recordatorios de manera
+            simple, intuitiva e inclusiva.
+            El diseño prioriza la usabilidad, la navegación clara,
+            el contraste visual adecuado y la adaptación a distintos dispositivos,
+            garantizando una experiencia accesible para usuarios con diferentes capacidades.
+        </p>
+    </main>
+
+    <hr>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <p class="footer-text">© 2025 - Prototipo académico accesible</p>
+    </footer>
+
+    <!-- BOTÓN MODO OSCURO -->
+    <button id="toggle-dark" aria-label="Cambiar modo oscuro">🌙</button>
+
+    <!-- JS -->
+    <script>
+        // ===== MODO OSCURO CON ICONO =====
+        const toggleDark = document.getElementById('toggle-dark');
+
+        function actualizarIcono() {
+            if(document.body.classList.contains('dark-mode')) {
+                toggleDark.textContent = '☀️';
+            } else {
+                toggleDark.textContent = '🌙';
+            }
+        }
+
+        if(localStorage.getItem('dark-mode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+        actualizarIcono();
+
+        toggleDark.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('dark-mode', document.body.classList.contains('dark-mode'));
+            actualizarIcono();
+        });
+
+        // ===== MENÚ HAMBURGUESA MÓVIL =====
+        const toggleMenu = document.getElementById('menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+
+        toggleMenu.addEventListener('click', () => {
+            menu.classList.toggle('active');
+            toggleMenu.classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
+
+
+
